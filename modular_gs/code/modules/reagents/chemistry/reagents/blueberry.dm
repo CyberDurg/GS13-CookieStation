@@ -63,10 +63,6 @@ GLOBAL_LIST_INIT(blueberry_about_to_blow_flavour, list(
 	"<span class='danger'>The juice... it's getting...</span>"
 	))
 
-/mob/living/carbon
-	/// How many times have we bursted?
-	var/times_blueberry_bursted = 0
-
 /datum/reagent/blueberry_juice
 	name = "Blueberry Juice"
 	description = "Totally infectious."
@@ -217,23 +213,11 @@ GLOBAL_LIST_INIT(blueberry_about_to_blow_flavour, list(
 	mid_length = 8 SECONDS
 	volume = BLUEBERRY_INFLATION_VOLUME
 
-// Add BB Inflation related stuff to carbon
-/mob/living/carbon
-	var/datum/looping_sound/blueberry_inflation/blueberry_inflate_loop
-
-/mob/living/carbon/Initialize(mapload)
-	. = ..()
-	blueberry_inflate_loop = new(src, FALSE)
-
-/mob/living/carbon/Destroy()
-	QDEL_NULL(blueberry_inflate_loop)
-	return ..()
-
 /**
  * Initiates the burst popup. Giving the player the choice between bursting or delaying.
  */
 /mob/living/carbon/proc/trigger_burst()
-	if(client?.prefs?.read_preference(/datum/preference/toggle/automatic_burst)) // This is on you.
+	if(client?.prefs?.read_preference(/datum/preference/toggle/glutton_uncontrolled_burst)) // This is on you.
 		burst()
 		return
 
@@ -316,6 +300,9 @@ GLOBAL_LIST_INIT(blueberry_about_to_blow_flavour, list(
 		spread_bodyparts(DROP_ALL_REMAINS & ~DROP_BRAIN)
 
 	// We are stuffing them in the fucking vore cryopod.
+
+	if (buckled) //Players need to be unbuckled before being put in vore cryo to avoid issues with leaving a body behind
+		buckled.unbuckle_mob(src)
 	remove_player_from_round_safely(src)
 
 

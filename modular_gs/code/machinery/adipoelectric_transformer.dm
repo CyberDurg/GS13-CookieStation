@@ -24,6 +24,10 @@ GLOBAL_LIST_EMPTY(adipoelectric_transformer)
 	var/emp_multiplier = 5
 	var/active = FALSE
 
+// for mapping
+/obj/machinery/power/adipoelectric_transformer/anchored
+	anchored = TRUE
+
 /obj/machinery/power/adipoelectric_transformer/Initialize(mapload)
 	. = ..()
 	if(anchored)
@@ -98,6 +102,8 @@ GLOBAL_LIST_EMPTY(adipoelectric_transformer)
 
 /obj/machinery/power/adipoelectric_transformer/wrench_act(mob/living/user, obj/item/tool)
 	default_unfasten_wrench(user, tool)
+	if (anchored)
+		connect_to_network()
 	return ITEM_INTERACT_SUCCESS
 
 /obj/machinery/power/adipoelectric_transformer/crowbar_act(mob/living/user, obj/item/tool)
@@ -199,7 +205,6 @@ GLOBAL_LIST_EMPTY(adipoelectric_transformer)
 /datum/design/board/adipoelectric_transformer
 	name = "Machine Design (Adipoelectric Transformer Board)"
 	desc = "The circuit board for an Adipoelectric Transformer."
-	id = "adipoelectric_transformer"
 	build_path = /obj/item/circuitboard/machine/adipoelectric_transformer
 	category = list(
 		RND_CATEGORY_MACHINE + RND_SUBCATEGORY_MACHINE_ENGINEERING

@@ -9,24 +9,40 @@
 #define FULLNESS_REDUCTION_COOLDOWN 50
 
 //Fatness levels, Here we go!
-#define FATNESS_LEVEL_BLOB 3440
-#define FATNESS_LEVEL_IMMOBILE 2540
-#define FATNESS_LEVEL_BARELYMOBILE 1840
-#define FATNESS_LEVEL_EXTREMELY_OBESE 1240
-#define FATNESS_LEVEL_MORBIDLY_OBESE 840
-#define FATNESS_LEVEL_OBESE 440
-#define FATNESS_LEVEL_VERYFAT 330
-#define FATNESS_LEVEL_FATTER 250
-#define FATNESS_LEVEL_FAT 170
+// 95 BMI
+#define FATNESS_LEVEL_BLOB 4430
+// 70 BMI
+#define FATNESS_LEVEL_IMMOBILE 2950
+// 55 BMI
+#define FATNESS_LEVEL_BARELYMOBILE 2100
+// 45 BMI
+#define FATNESS_LEVEL_EXTREMELY_OBESE 1480
+// 35 BMI
+#define FATNESS_LEVEL_MORBIDLY_OBESE 890
+// 30 BMI
+#define FATNESS_LEVEL_OBESE 600
+// 27.5 BMI
+#define FATNESS_LEVEL_VERYFAT 450
+// 25 BMI
+#define FATNESS_LEVEL_FATTER 300
+// 22.5 BMI
+#define FATNESS_LEVEL_FAT 150
+// 20 BMI
 #define FATNESS_LEVEL_NONE 0
 
 // Maximum genital sizes
 #define MAX_BREASTS_SIZE 18		// HUGE mommy milkers :drooling_face:. Actually, a bit too huge so we limit them
 
 //Math stuff for fatness movement speed
-#define FATNESS_DIVISOR 860
-#define FATNESS_MAX_MOVE_PENALTY 4
-#define FATNESS_WEAKLEGS_MODIFIER 35 // GS13 tweak
+/// Maximum move speed penalty for being fat, if you don't have the weak legs trait
+#define FATNESS_MAX_MOVE_PENALTY 5
+/// Maximum move speed penalty with the weak legs trait
+#define WEAKLEGS_MAX_MOVE_PENALTY 7
+/// effective fatness gets divided by this to figure out how much slowness to apply
+#define FATNESS_DIVISOR (FATNESS_LEVEL_BLOB / FATNESS_MAX_MOVE_PENALTY)
+/// slowness modifier grows this many times faster
+#define FATNESS_WEAKLEGS_MODIFIER (WEAKLEGS_MAX_MOVE_PENALTY / FATNESS_MAX_MOVE_PENALTY)
+/// the slowdown from weight gets multiplied by this, meaning the lower this is, the lower the slowdown
 #define FATNESS_STRONGLEGS_MODIFIER 0.5
 
 #define MAX_PREFS_WEIGHT_GAIN_AND_LOSS_RATE 2
@@ -34,7 +50,20 @@
 #define DEFAULT_PREFS_WEIGHT_GAIN_AND_LOSS_RATE 0.5
 
 // defines for weight gain/loss modifiers
-#define MODIFIER_MAX_VALUE		2
+#define WEIGHT_RATE_MODIFIER_MAX_VALUE		2
+#define WEIGHT_RATE_MODIFIER_MIN_VALUE		-2
+#define UNIVERSAL_GAINER_MINIMUM_WG_RATE	0.2
+#define UNIVERSAL_GAINER_MAXIMUM_WL_RATE	0.5
+
+
+#define HARDCORE_FATTY_MINIMUM_WG_RATE	0.05
+#define HARDCORE_FATTY_MAXIMUM_WG_RATE	0.2
+#define HARDCORE_FATTY_DEFAULT_WG_RATE 0.1
+
+#define HARDCORE_FATTY_MINIMUM_WL_RATE	0.01
+#define HARDCORE_FATTY_MAXIMUM_WL_RATE	0.15
+#define HARDCORE_FATTY_DEFAULT_WL_RATE 0.08
+
 
 #define RESIZE_MACRO 6
 #define RESIZE_HUGE 4

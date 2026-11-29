@@ -28,7 +28,6 @@
 /datum/design/board/powerator
 	name = "Machine Design (Powerator)"
 	desc = "Allows for the construction of circuit boards used to build a powerator."
-	id = "powerator"
 	build_path = /obj/item/circuitboard/machine/powerator
 	category = list(
 		RND_CATEGORY_MACHINE + RND_SUBCATEGORY_MACHINE_ENGINEERING
@@ -36,15 +35,13 @@
 	departmental_flags = DEPARTMENT_BITFLAG_SCIENCE | DEPARTMENT_BITFLAG_CARGO | DEPARTMENT_BITFLAG_ENGINEERING
 
 /datum/techweb_node/powerator
-	id = TECHWEB_NODE_POWERATOR
 	display_name = "Powerator"
 	description = "We've been saved by it in the past, we should send some power ourselves!"
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = TECHWEB_TIER_3_POINTS)
-	hidden = TRUE
-	experimental = TRUE
-	prereq_ids = list(TECHWEB_NODE_PARTS_ADV)
-	design_ids = list(
-		"powerator",
+	node_flags = TECHWEB_NODE_HIDDEN | TECHWEB_NODE_EXPERIMENTAL
+	prerequisite_nodes = list(/datum/techweb_node/parts_adv)
+	unlocked_designs = list(
+		/datum/design/board/powerator,
 	)
 
 /obj/machinery/powerator
@@ -185,6 +182,11 @@
 
 	var/money_ratio = round(current_power * divide_ratio) * powerator_penalty_multiplier_list[powerator_faction]
 	var/datum/bank_account/synced_bank_account = SSeconomy.get_dep_account(credits_account)
+	// GS13 EDIT: powerator money adjustment
+	if (credits_account == ACCOUNT_CAR)
+		money_ratio *= GLOB.powerator_cash_modifier
+		GLOB.powerator_cash_made += money_ratio
+	// GS13 END EDIT
 	synced_bank_account.adjust_money(money_ratio)
 	credits_made += money_ratio
 
@@ -240,6 +242,7 @@
 	name = "Tarkon Powerator"
 	greyscale_colors = CIRCUIT_COLOR_SUPPLY
 	build_path = /obj/machinery/powerator/tarkon
+	custom_materials = list(/datum/material/glass = SHEET_MATERIAL_AMOUNT)
 
 /obj/machinery/powerator/tarkon
 	name = "Tarkon powerator"

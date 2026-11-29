@@ -2,7 +2,7 @@ GLOBAL_LIST_EMPTY_TYPED(helplessness_mechanics, /datum/helplessness)
 /**
  * A datum responsible for handling helplessness mechanics.
  * Check out [modular_gs/code/datums/helplessness/helplessness.dm] for examples on how to extend this
- * and it's procs.
+ * and its procs.
  * 
  * Created and maintained by Swan on Gain Station 13 discord server, if you have any questions 
  * or are interested in expanding it's functionality feel free to reach out to me.
@@ -22,12 +22,14 @@ GLOBAL_LIST_EMPTY_TYPED(helplessness_mechanics, /datum/helplessness)
 	var/gain_message = ""
 	/// message we send on player losing this helplessness
 	var/lose_message = ""
+	/// related config controlling whether this is being forced on players at certain weight or not
+	var/datum/config_entry/number/forced_helplessness/forced_weight_config = null
+	/// BFI at which this will be forced upon players regardless of quirks/prefs. 0 disables this
+	var/forced_weight = 0
 
-/*
-oh yeah I'm such a good little coder boy mmmmh~ ❤
-mommy is gonna be so proud of her good little coder boy for writing such good code
-ahhhh~! It's all documented too~ 🥵
-*/
+/datum/helplessness/New()
+	. = ..()	
+	forced_weight = global.config.Get(forced_weight_config)
 
 /**
  * Starting proc, used as a starting point to get everything running. Calls other procs that 
@@ -47,6 +49,11 @@ ahhhh~! It's all documented too~ 🥵
 	var/trigger_weight = get_trigger_weight(fatty)
 
 	var/effective_fatness = fatty.calculate_effective_fatness()
+
+	if (forced_weight && effective_fatness >= forced_weight)
+		var/area/current_area = get_area(fatty)
+		if (!is_type_in_list(current_area, SIZE_WHITELISTED_AREAS))
+			return apply_helplessness(fatty, trigger_weight, effective_fatness)
 
 	if (trigger_weight <= 0)
 		disable_helplessness(fatty)
@@ -105,7 +112,8 @@ ahhhh~! It's all documented too~ 🥵
 	return trigger_weight
 
 /**
- * Applies helplessness trait(s). Basically, if you're here, means that you can apply the trait
+ * Applies helplessness trait(s). Basically, if you're here, means that you can apply the trait,
+ * and that it is not present on the mob yet.
  * Override this for custom behaviour, adding/deleting multiple trait under one helplessness pref etc.
  * 
  * Returns FALSE if the trait was not applied.
